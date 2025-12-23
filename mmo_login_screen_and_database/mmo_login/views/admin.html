@@ -1,0 +1,582 @@
+<html>
+<head>
+    <title>Star2Online Admin</title>
+    <style>
+        /* TUM FONTLAR MONOSPACE */
+        body, input, button, h3, p, div, span, a, li {
+            font-family: monospace !important;
+        }
+        
+        body { 
+            background: #000; 
+            color: #d4af37;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            font-size: 16px;
+        }
+        
+        /* SOL MENU */
+        .left-menu {
+            width: 220px;
+            background: #1a1a1a;
+            border-right: 1px solid #444;
+            padding: 25px;
+        }
+        
+        .menu-title {
+            color: #d4af37;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #8b7355;
+            text-align: center;
+        }
+        
+        .menu-item {
+            display: block;
+            color: #d4af37;
+            text-decoration: none;
+            padding: 18px;
+            margin-bottom: 15px;
+            background: #2a2a2a;
+            border: 1px solid #555;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        
+        .menu-item:hover {
+            background: #8b7355;
+            color: #000;
+        }
+        
+        /* SAG ICERIK */
+        .right-content {
+            flex: 1;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* KULLANICI LISTESI */
+        .user-list-container {
+            background: #1a1a1a;
+            border-radius: 12px;
+            border: 1px solid #444;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        
+        .user-list-header {
+            padding: 25px;
+            border-bottom: 1px solid #444;
+            background: #2a2a2a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .user-list-title {
+            color: #d4af37;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .user-count {
+            color: #b8860b;
+            background: #1a1a1a;
+            padding: 8px 20px;
+            border-radius: 25px;
+            border: 1px solid #555;
+            font-size: 1.1em;
+        }
+        
+        .user-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        
+        /* KALIN SCROLLBAR */
+        .user-list::-webkit-scrollbar {
+            width: 18px;
+        }
+        
+        .user-list::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        
+        .user-list::-webkit-scrollbar-thumb {
+            background: #8b7355;
+            border-radius: 9px;
+            border: 4px solid #1a1a1a;
+        }
+        
+        .user-list::-webkit-scrollbar-thumb:hover {
+            background: #a1885f;
+        }
+        
+        .user-item {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .user-item:hover {
+            background: #2a2a2a;
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 8px;
+        }
+        
+        .user-email {
+            color: #b8860b;
+            font-size: 1.05em;
+        }
+        
+        .user-date {
+            color: #8b7355;
+            font-size: 1em;
+            margin-top: 5px;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            font-family: monospace;
+        }
+        
+        .btn-edit {
+            background: #8b7355;
+            color: #000;
+        }
+        
+        .btn-delete {
+            background: #8b0000;
+            color: white;
+        }
+        
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+        }
+        
+        .modal-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #1a1a1a;
+            border: 2px solid #8b7355;
+            border-radius: 10px;
+            width: 450px;
+            font-family: monospace;
+        }
+        
+        .modal-header {
+            background: #2a2a2a;
+            padding: 25px;
+            border-bottom: 1px solid #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            color: #d4af37;
+            margin: 0;
+            font-size: 1.4em;
+        }
+        
+        .modal-close {
+            color: #8b7355;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #444;
+            background: #2a2a2a;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 14px;
+            background: #2a2a2a;
+            border: 1px solid #555;
+            border-radius: 5px;
+            color: white;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            font-size: 1.1em;
+            font-family: monospace;
+        }
+        
+        .modal-error {
+            color: #ff4444;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(255, 68, 68, 0.1);
+            border-radius: 5px;
+            display: none;
+            font-family: monospace;
+        }
+        
+        .modal-btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            min-width: 90px;
+            font-size: 1.1em;
+            font-family: monospace;
+        }
+        
+        .modal-btn-no {
+            background: #444;
+            color: #ccc;
+        }
+        
+        .modal-btn-yes {
+            background: #8b0000;
+            color: white;
+        }
+        
+        .modal-btn-save {
+            background: #8b7355;
+            color: black;
+        }
+        
+        /* BILDIRIM */
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            padding: 18px 25px;
+            border-radius: 10px;
+            color: #d4af37;
+            font-weight: bold;
+            z-index: 2000;
+            display: none;
+            border: 2px solid;
+            background: #1a1a1a;
+            font-size: 1.2em;
+            font-family: monospace;
+        }
+        
+        .notification.success {
+            border-color: #4CAF50;
+        }
+        
+        .notification.error {
+            border-color: #f44336;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SOL MENU -->
+    <div class="left-menu">
+        <div class="menu-title">Admin Paneli</div>
+        <a href="/" class="menu-item">Ana Sayfa</a>
+        <a href="/register" class="menu-item">Kayit</a>
+    </div>
+    
+    <!-- SAG ICERIK -->
+    <div class="right-content">
+        <div class="user-list-container">
+            <div class="user-list-header">
+                <div class="user-list-title">Tum Kullanicilar</div>
+                <div class="user-count" id="userCount">0 Kullanici</div>
+            </div>
+            
+            <ul class="user-list" id="userList"></ul>
+        </div>
+    </div>
+
+    <!-- MODALLAR -->
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">Kullanici Sil</h3>
+                <span id="closeModal" class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <p id="modalMessage" style="color: white; margin-bottom: 20px; font-size: 1.2em;"></p>
+                <p style="color: #b8860b; font-size: 1em;">Bu islem geri alinamaz!</p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelBtn" class="modal-btn modal-btn-no">Hayir</button>
+                <button id="confirmBtn" class="modal-btn modal-btn-yes">Evet, Sil</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">Kullanici Duzenle</h3>
+                <span id="closeEditModal" class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 20px;">
+                    <div style="color: #b8860b; margin-bottom: 8px; font-size: 1.1em;">Kullanici Adi:</div>
+                    <input type="text" id="editUsername" class="modal-input">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <div style="color: #b8860b; margin-bottom: 8px; font-size: 1.1em;">E-posta:</div>
+                    <input type="email" id="editEmail" class="modal-input">
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <div style="color: #b8860b; margin-bottom: 8px; font-size: 1.1em;">Yeni Sifre (bos birakin):</div>
+                    <input type="password" id="editPassword" class="modal-input">
+                </div>
+                <div id="editError" class="modal-error"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelEditBtn" class="modal-btn modal-btn-no">Iptal</button>
+                <button id="confirmEditBtn" class="modal-btn modal-btn-save">Kaydet</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- BILDIRIM -->
+    <div id="notification" class="notification"></div>
+    
+    <script>
+    // DEGISKENLER
+    let deleteId = null;
+    let editId = null;
+
+    // KULLANICI LISTESI
+    function kullanicilariGoster() {
+        const liste = document.getElementById('userList');
+        const sayi = document.getElementById('userCount');
+        
+        liste.innerHTML = '';
+        
+        if (!realUsers || realUsers.length === 0) {
+            liste.innerHTML = '<li style="padding:35px; text-align:center; color:#8b7355; font-size: 1.2em;">Kayitli kullanici yok</li>';
+            sayi.textContent = '0 Kullanici';
+            return;
+        }
+        
+        sayi.textContent = realUsers.length + ' Kullanici';
+        
+        realUsers.forEach(kullanici => {
+            const li = document.createElement('li');
+            li.className = 'user-item';
+            li.id = 'kullanici-' + kullanici.id;
+            li.innerHTML = `
+                <div class="user-info">
+                    <div class="user-name">${kullanici.name || ''}</div>
+                    <div class="user-email">${kullanici.email || ''}</div>
+                    <div class="user-date">Kayit: ${kullanici.date || ''}</div>
+                </div>
+                <div class="user-actions">
+                    <button class="btn btn-edit" onclick="duzenle(${kullanici.id})">Duzenle</button>
+                    <button class="btn btn-delete" onclick="sil(${kullanici.id})">Sil</button>
+                </div>
+            `;
+            liste.appendChild(li);
+        });
+    }
+
+    // SILME
+    function sil(id) {
+        deleteId = id;
+        const ad = document.querySelector('#kullanici-' + id + ' .user-name').textContent;
+        document.getElementById('modalMessage').textContent = '"' + ad + '" silinsin mi?';
+        document.getElementById('deleteModal').style.display = 'block';
+    }
+
+    // DUZENLEME
+    function duzenle(id) {
+        const kullanici = realUsers.find(k => k.id === id);
+        if (!kullanici) return;
+        
+        editId = id;
+        document.getElementById('editUsername').value = kullanici.name;
+        document.getElementById('editEmail').value = kullanici.email;
+        document.getElementById('editPassword').value = '';
+        document.getElementById('editError').style.display = 'none';
+        document.getElementById('editModal').style.display = 'block';
+    }
+
+    // SAYFA HAZIR
+    document.addEventListener('DOMContentLoaded', function() {
+        // MODAL KONTROLLERI
+        const modalKontrol = {
+            // SILME MODALI
+            silme: {
+                kapat: function() {
+                    document.getElementById('deleteModal').style.display = 'none';
+                    deleteId = null;
+                },
+                onayla: function() {
+                    if (!deleteId) return;
+                    
+                    const btn = document.querySelector('#kullanici-' + deleteId + ' .btn-delete');
+                    btn.disabled = true;
+                    btn.textContent = 'Siliniyor...';
+                    
+                    fetch('/api/admin/users/' + deleteId, { method: 'DELETE' })
+                        .then(r => r.json())
+                        .then(cevap => {
+                            if (cevap.success) {
+                                const index = realUsers.findIndex(k => k.id === deleteId);
+                                if (index !== -1) realUsers.splice(index, 1);
+                                bildirimGoster('Kullanici silindi', 'success');
+                                kullanicilariGoster();
+                            } else {
+                                bildirimGoster(cevap.message || 'Silme hatasi', 'error');
+                            }
+                            modalKontrol.silme.kapat();
+                            btn.disabled = false;
+                            btn.textContent = 'Sil';
+                        })
+                        .catch(() => {
+                            bildirimGoster('Baglanti hatasi', 'error');
+                            btn.disabled = false;
+                            btn.textContent = 'Sil';
+                        });
+                }
+            },
+            
+            // DUZENLEME MODALI
+            duzenleme: {
+                kapat: function() {
+                    document.getElementById('editModal').style.display = 'none';
+                    editId = null;
+                },
+                kaydet: function() {
+                    const ad = document.getElementById('editUsername').value.trim();
+                    const eposta = document.getElementById('editEmail').value.trim();
+                    const sifre = document.getElementById('editPassword').value;
+                    const hata = document.getElementById('editError');
+                    
+                    if (!ad || !eposta) {
+                        hata.textContent = 'Kullanici adi ve e-posta zorunludur!';
+                        hata.style.display = 'block';
+                        return;
+                    }
+                    
+                    const veri = { username: ad, email: eposta };
+                    if (sifre) veri.password = sifre;
+                    
+                    const btn = document.getElementById('confirmEditBtn');
+                    btn.disabled = true;
+                    btn.textContent = 'Kaydediliyor...';
+                    
+                    fetch('/api/admin/users/' + editId, {
+                        method: 'PUT',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(veri)
+                    })
+                        .then(r => r.json())
+                        .then(cevap => {
+                            if (cevap.success) {
+                                const kullanici = realUsers.find(k => k.id === editId);
+                                if (kullanici) {
+                                    kullanici.name = ad;
+                                    kullanici.email = eposta;
+                                }
+                                bildirimGoster('Kullanici guncellendi', 'success');
+                                modalKontrol.duzenleme.kapat();
+                                kullanicilariGoster();
+                            } else {
+                                hata.textContent = cevap.message || 'Guncelleme hatasi!';
+                                hata.style.display = 'block';
+                            }
+                            btn.disabled = false;
+                            btn.textContent = 'Kaydet';
+                        })
+                        .catch(() => {
+                            hata.textContent = 'Baglanti hatasi!';
+                            hata.style.display = 'block';
+                            btn.disabled = false;
+                            btn.textContent = 'Kaydet';
+                        });
+                }
+            }
+        };
+
+        // EVENT LISTENER'LAR
+        document.getElementById('closeModal').onclick = modalKontrol.silme.kapat;
+        document.getElementById('cancelBtn').onclick = modalKontrol.silme.kapat;
+        
+        document.getElementById('confirmBtn').onclick = modalKontrol.silme.onayla;
+        
+        document.getElementById('closeEditModal').onclick = 
+        document.getElementById('cancelEditBtn').onclick = modalKontrol.duzenleme.kapat;
+        
+        document.getElementById('confirmEditBtn').onclick = modalKontrol.duzenleme.kaydet;
+
+        // MODAL DISI TIKLAMA
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.onclick = function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                    deleteId = null;
+                    editId = null;
+                }
+            };
+        });
+
+        // ILK YUKLEME
+        kullanicilariGoster();
+    });
+
+    // BILDIRIM
+    function bildirimGoster(mesaj, tip) {
+        const kutu = document.getElementById('notification');
+        kutu.textContent = mesaj;
+        kutu.className = 'notification ' + tip;
+        kutu.style.display = 'block';
+        
+        setTimeout(() => kutu.style.display = 'none', 3000);
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<html>
+<head>
+    <title>Star2Online</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            margin: 0;
+            height: 100vh;
+            
+            font-family: monospace;
+            
+            background: #000000;
+            color: #d4af37;
+        }
+        .content {
+            text-align: center;
+            transform: scale(1.3);
+        }
+        .megumin { 
+            display: block;
+            margin: 0 auto 25px auto;
+            
+            width: 240px;
+            border-radius: 15px;
+
+            border: 4px solid #8b7355;
+            box-shadow: 0 0 25px rgba(139, 115, 85, 0.5);
+        }
+        .game_name {
+            margin-bottom: 0px;
+            
+            font-size: 4.2em;
+            font-weight: 900;
+            
+            color: #d4af37;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        .tagline {
+            margin-bottom: 50px;
+            font-size: 1.5em;
+            color: #b8860b;
+        }
+        .links {
+            margin-top: 10px;
+        }
+        a {
+            margin: 0 20px;
+            padding: 15px 30px;
+            border-radius: 8px;
+
+            font-size: 1.8em;
+            text-decoration: none;
+            
+            background: #1a1a1a;
+            color: #b8860b;
+            border: 3px solid #8b7355;
+            
+            transition: all 0.3s;
+        }
+        a:hover {
+            background: #8b7355;
+            color: #1a1a1a;
+            border-color: #d4af37;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="content">
+        <img src="/img/megumin.png" class="megumin">
+        
+        <div class="game_name">Star2Online</div>
+        <div class="tagline">MMO Sunucusu</div>
+        
+        <div class="links">
+            <a href="/register">Kayit</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </div>
+</body>
+</html>
